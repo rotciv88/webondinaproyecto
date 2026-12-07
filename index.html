@@ -1,69 +1,133 @@
-<DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 	<meta charset="utf-8" />
-  <title>Mi primera página con estilo </title>
-  <link rel="stylesheet" type="text/css" href="estilo2.css">
-  <link rel="stylesheet" type="text/css" href="animaciones.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Mi primera página con estilo</title>
+	<link rel="stylesheet" type="text/css" href="estilo2.css">
+	<link rel="stylesheet" type="text/css" href="animaciones.css">
+	<style>
+		/* Protección anti-selección y anti-arrastre, coherente con los visores */
+		html, body {
+			-webkit-user-select: none;
+			-moz-user-select: none;
+			-ms-user-select: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+			-webkit-tap-highlight-color: transparent;
+		}
+		img {
+			-webkit-user-drag: none;
+			-khtml-user-drag: none;
+			-moz-user-drag: none;
+			-o-user-drag: none;
+			user-drag: none;
+			pointer-events: none;
+			-webkit-user-select: none;
+			user-select: none;
+		}
+		/* Los enlaces SÍ deben seguir siendo clicables aunque contengan imágenes */
+		a {
+			pointer-events: auto;
+			cursor: pointer;
+		}
+		a img {
+			pointer-events: auto;
+		}
+		/* Los enlaces de licencia y navegación deben poder seleccionarse como enlace,
+		   pero no el texto que los rodea */
+		a, a * {
+			-webkit-user-select: none;
+			user-select: none;
+		}
+	</style>
 </head>
 
-<body>
+<body oncontextmenu="return false;">
 
 <!-- cabecera -->
 <header>
 	<nav>
-    <ul class="cabecera">
-    <h1>La balsa de la medusa</h1>
-    </ul>
-    <ul class="cabecera2">
-		 <a href="pagina web.html"><img class="img4" src="Imágenes/JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg">(Cuadro)</a>
-    </ul>
-    		<audio  autoplay preload loop>
-				<source src="Sea_Storm_recorte.mp3" type="audio/mpeg"/>
-			</audio>
+		<ul class="cabecera">
+			<h1>La balsa de la medusa</h1>
+		</ul>
+		<ul class="cabecera2">
+			<a href="pagina web.html">
+				<img class="img4"
+				     draggable="false"
+				     src="Imágenes/JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg">(Cuadro)
+			</a>
+		</ul>
+		<audio autoplay preload loop>
+			<source src="Sea_Storm_recorte.mp3" type="audio/mpeg"/>
+		</audio>
 	</nav>
 </header>
 
 <!-- Menú de navegación del sitio -->
 <section>
- <ul class="flexiblecentrado2">
-  <li><a href="pagina1.html">Denotativo</a>
- </ul>
- <ul class="flexiblecentrado2">
-  <li><a href="pagina2.html">Connotativo</a>
- </ul>
- <ul class="flexiblecentrado2">
-  <li><a href="Formulario.html">Formulario</a>
- </ul>
+	<ul class="flexiblecentrado2">
+		<li><a href="pagina1.html">Denotativo</a></li>
+	</ul>
+	<ul class="flexiblecentrado2">
+		<li><a href="pagina2.html">Connotativo</a></li>
+	</ul>
+	<ul class="flexiblecentrado2">
+		<li><a href="Formulario.html">Formulario</a></li>
+	</ul>
 </section>
 
-
 <!-- Contenido principal -->
-<p> <a id="principal"></a></p>
+<p><a id="principal"></a></p>
 <figure>
-				<div class="div-img" >
-    			<img class="img" src="Imágenes/JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg" title="Imágen del cuadro">
-  				</img>
-				</div>
-				<figcaption>
-					<br><i>"La balsa de la medusa" -Jean Louis Theodore Gericault-</i>
-				</figcaption>
+	<div class="div-img">
+		<img class="img"
+		     draggable="false"
+		     src="Imágenes/JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg"
+		     title="Imágen del cuadro">
+	</div>
+	<figcaption>
+		<br><i>"La balsa de la medusa" -Jean Louis Theodore Gericault-</i>
+	</figcaption>
 </figure>
-
-
-
 
 <!-- Firma y fecha de la página, ¡sólo por cortesía! -->
 <address>Creada el 18 de diciembre de 2017<br>
-  por mí mismo.</address>
-	<footer>
-			<div align="center">
-				<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/es/">
-				<img class="licencia" alt="Creative Commons License" src="Imágenes/by-nc-sa.png" src="http://i.creativecommons.org/">
-				</a> <br>
-					<a> rel="license" href=http://creativecommons.org/licenses/by-nc-sa/3.0/es">Licencia Creative Commons </a>
-	</footer>
-		
+	por mí mismo.</address>
+
+<footer>
+	<div align="center">
+		<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/es/">
+			<img class="licencia"
+			     alt="Creative Commons License"
+			     draggable="false"
+			     src="Imágenes/by-nc-sa.png">
+		</a> <br>
+		<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/3.0/es/">Licencia Creative Commons</a>
+	</div>
+</footer>
+
+<script>
+	// Refuerzo anti-selección para navegadores que ignoran user-select (Firefox con config relajada)
+	document.addEventListener('selectstart', function (e) {
+		e.preventDefault();
+		return false;
+	});
+
+	// Refuerzo anti-arrastre para imágenes (por si algún navegador ignora los atributos CSS)
+	document.addEventListener('dragstart', function (e) {
+		if (e.target && e.target.tagName === 'IMG') {
+			e.preventDefault();
+			return false;
+		}
+	});
+
+	// Refuerzo anti-clic-derecho (por si el atributo inline no se aplica en algún WebView)
+	document.addEventListener('contextmenu', function (e) {
+		e.preventDefault();
+		return false;
+	});
+</script>
+
 </body>
 </html>
-
