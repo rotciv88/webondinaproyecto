@@ -1,43 +1,73 @@
 <script>
-    // 1) Bloquear el inicio de selección (funciona en Chrome, Edge, Safari, Firefox)
+(function () {
+  'use strict';
+
+  // Esperar a que el DOM esté listo para no interferir con la carga
+  function init() {
+    // 1) Bloquear selección de texto (sin captura agresiva)
     document.addEventListener('selectstart', function (e) {
-        e.preventDefault();
-        return false;
-    }, true);
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return; // permitir en formularios
+      e.preventDefault();
+    }, false);
 
-    // 2) Bloquear el arrastre de imágenes y de cualquier elemento
+    // 2) Bloquear arrastre de imágenes y elementos
     document.addEventListener('dragstart', function (e) {
-        e.preventDefault();
-        return false;
-    }, true);
+      e.preventDefault();
+    }, false);
 
-    // 3) Bloquear el clic derecho (menú contextual)
+    // 3) Bloquear menú contextual
     document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-        return false;
-    }, true);
+      e.preventDefault();
+    }, false);
 
-    // 4) Bloquear el evento "copy" (Ctrl+C) — esto es lo que impide copiar texto seleccionado
-    document.addEventListener('copy', function (e) {
-        e.preventDefault();
-        return false;
-    }, true);
-
-    // 5) Bloquear el evento "cut" (Ctrl+X)
-    document.addEventListener('cut', function (e) {
-        e.preventDefault();
-        return false;
-    }, true);
-
-    // 6) Bloquear la selección por doble clic y por arrastre con el ratón
-    document.addEventListener('mousedown', function (e) {
-        // Solo bloquear si no es un clic sobre un enlace o un botón
+    // 4) Bloquear copiar / cortar
+    ['copy', 'cut'].forEach(function (evt) {
+      document.addEventListener(evt, function (e) {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        if (tag !== 'a' && tag !== 'button' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
-            e.preventDefault();
-        }
-    }, true);
+        if (tag === 'input' || tag === 'textarea') return;
+        e.preventDefault();
+      }, false);
+    });
 
-    // 7) Desactivar el menú contextual también por si el navegador lo dispara en algún WebView
-    document.oncontextmenu = function () { return false; };
+    // 5) Doble clic: solo evitamos la selección, NO bloqueamos el clic
+    document.addEventListener('dblclick', function (e) {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag !== 'input' && tag !== 'textarea') {
+        // Evita seleccionar palabra, pero deja pasar el evento
+        if (window.getSelection) window.getSelection().removeAllRanges();
+      }
+    }, false);
+
+    // 6) DESACTIVADO: el bloqueo de mousedown rompía toda la interacción.
+    //    Si quieres evitar el arrastre de selección, usa CSS en su lugar:
+    //    * { -webkit-user-select: none; user-select: none; }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
+
+<style>
+  /* Alternativa CSS (mucho más segura que bloquear mousedown) */
+  html, body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none; /* iOS */
+  }
+  input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: auto; /* importante: no bloquear clics */
+  }
+</style>
