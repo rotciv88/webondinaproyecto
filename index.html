@@ -10,6 +10,9 @@
     <meta property="og:description" content="Acceso a las páginas principales y al proyecto Reyes Magos de Oriente">
     <meta property="og:type" content="website">
 
+    <!-- Redirección automática e instantánea a la página principal -->
+    <meta http-equiv="refresh" content="0; url=./pagina%20web.html">
+
     <style>
         /* Forzar fondo claro y texto oscuro para evitar que el modo oscuro de LinkedIn deje la pantalla negra */
         html, body {
@@ -24,6 +27,7 @@
             justify-content: center;
             min-height: 100vh;
             box-sizing: border-box;
+            text-align: center;
             
             /* Protección de selección */
             -webkit-user-select: none;
@@ -46,86 +50,22 @@
             height: auto;
         }
 
-        .contenedor {
-            max-width: 520px;
-            width: 100%;
-            padding: 32px 24px;
-            border-radius: 14px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-            background-color: #ffffff !important;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            margin: 0 0 8px 0;
-            color: #111827;
-        }
-
-        p {
-            font-size: 0.95rem;
-            color: #4b5563;
-            margin: 0 0 24px 0;
-        }
-
-        .lista-enlaces {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .boton-enlace {
-            display: block;
-            padding: 14px 20px;
-            background-color: #0a66c2;
-            color: #ffffff !important;
+        a {
+            color: #0a66c2;
             text-decoration: none;
-            border-radius: 8px;
             font-weight: 600;
-            font-size: 1rem;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-
-        .boton-enlace:hover {
-            background-color: #004182;
-        }
-
-        .boton-destacado {
-            background-color: #b45309;
-            margin-top: 8px;
-        }
-
-        .boton-destacado:hover {
-            background-color: #92400e;
         }
     </style>
+
+    <script>
+        // Salto inmediato por JavaScript antes de pintar nada
+        window.location.replace("./pagina%20web.html");
+    </script>
 </head>
 <body>
 
-    <div class="contenedor">
-        <h1>Proyectos Web</h1>
-        <p>Selecciona la página que deseas visitar:</p>
-
-        <div class="lista-enlaces">
-            <!-- SUSTITUYE LOS NOMBRES DE ARCHIVO POR LOS DE TUS 3 PÁGINAS EN LA RAÍZ -->
-            <a href="./pagina web.html" class="boton-enlace">
-                1. Página web
-            </a>
-
-            <a href="./pagina1.html" class="boton-enlace">
-                2. Página Principal 1
-            </a>
-
-            <a href="./pagina2.html" class="boton-enlace">
-                3. Página Principal 2
-            </a>
-
-            <!-- ENLACE EXACTO A REYES MAGOS DE ORIENTE EN TU CARPETA DE EXAMEN -->
-            <a href="./V%C3%ADctor%20Miguel%20Ib%C3%A1%C3%B1ez%20garc%C3%ADa%20Examen%20recuperaci%C3%B3n/web.html" class="boton-enlace boton-destacado">
-                4. Reyes Magos de Oriente
-            </a>
-        </div>
-    </div>
+    <!-- Respaldo invisible o discreto solo por si algún navegador bloquea el salto automático -->
+    <p>Cargando... <a href="./pagina%20web.html">Entrar</a></p>
 
     <script>
         (function () {
